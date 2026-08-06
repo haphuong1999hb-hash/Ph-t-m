@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>Aussprache-Flug A1</title>
+  <style>
+    :root {
+      --black: #161616;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --gold: #fbbf24;
+      --gold-soft: #fef3c7;
+      --sky: #dff4ff;
+      --sky-2: #9edcff;
+      --white: #ffffff;
+      --ink: #172033;
+      --muted: #64748b;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --yellow: #ca8a04;
+      --yellow-soft: #fef9c3;
+      --danger-soft: #fee2e2;
+      --card: rgba(255,255,255,.95);
+      --shadow: 0 18px 45px rgba(15, 23, 42, .16);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.9), transparent 30%),
+        linear-gradient(180deg, var(--sky) 0%, var(--sky-2) 62%, #b9e4b2 62%, #95cf83 100%);
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible {
+      outline: 4px solid rgba(251,191,36,.7);
+      outline-offset: 3px;
+    }
+
+    .hidden { display: none !important; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* Decorative sky */
+    .cloud {
+      position: fixed;
+      width: 130px;
+      height: 42px;
+      background: rgba(255,255,255,.72);
+      border-radius: 999px;
+      filter: blur(.1px);
+      z-index: 0;
+      animation: floatCloud 18s linear infinite;
+      pointer-events: none;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud::before { width: 55px; height: 55px; left: 20px; top: -24px; }
+    .cloud::after { width: 72px; height: 72px; right: 18px; top: -38px; }
+    .cloud.c1 { top: 120px; left: -150px; animation-duration: 25s; }
+    .cloud.c2 { top: 240px; left: -260px; transform: scale(.8); animation-duration: 32s; animation-delay: -10s; }
+    .cloud.c3 { top: 60px; left: -200px; transform: scale(.55); animation-duration: 38s; animation-delay: -20s; }
+    @keyframes floatCloud { to { transform: translateX(calc(100vw + 360px)); } }
+
+    .app-shell { position: relative; z-index: 1; min-height: 100vh; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: minmax(180px, 1.2fr) repeat(4, auto);
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(22,22,22,.96);
+      color: white;
+      box-shadow: 0 8px 26px rgba(0,0,0,.22);
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .flag-mark {
+      width: 36px;
+      height: 24px;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 0 0 2px rgba(255,255,255,.18);
+      flex: 0 0 auto;
+    }
+    .flag-mark span { display:block; height: 33.333%; }
+    .flag-mark span:nth-child(1){ background:#111; }
+    .flag-mark span:nth-child(2){ background:#dd0000; }
+    .flag-mark span:nth-child(3){ background:#ffce00; }
+    .brand-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .score-pill { color: #ffe27b; position: relative; }
+    .score-pop {
+      position: absolute;
+      right: -3px;
+      top: -22px;
+      font-size: 1rem;
+      font-weight: 1000;
+      pointer-events: none;
+      animation: scorePop .9s ease forwards;
+    }
+    @keyframes scorePop {
+      0% { transform: translateY(8px) scale(.7); opacity: 0; }
+      35% { opacity: 1; transform: translateY(0) scale(1.2); }
+      100% { transform: translateY(-18px) scale(1); opacity: 0; }
+    }
+    .toolbar { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 42px; height: 42px; border: 0; border-radius: 14px;
+      background: rgba(255,255,255,.11); color: white; font-size: 1.15rem;
+      transition: .2s ease;
+    }
+    .icon-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,.2); }
+
+    .progress-wrap {
+      grid-column: 1 / -1;
+      height: 9px;
+      background: rgba(255,255,255,.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      transition: width .6s cubic-bezier(.2,.8,.2,1);
+    }
+
+    /* Generic screens */
+    .screen { min-height: calc(100vh - 100px); padding: 34px 18px 48px; }
+    .center-wrap { max-width: 1120px; margin: 0 auto; }
+    .glass-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    /* Start */
+    .hero {
+      max-width: 980px;
+      margin: 4vh auto 0;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      overflow: hidden;
+    }
+    .hero-copy { padding: 44px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      color: #7a4d00;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 900;
+      font-size: .92rem;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+    h1 { font-size: clamp(2.35rem, 5vw, 4.7rem); line-height: .96; margin: 20px 0 18px; }
+    .hero-copy h1 span { color: var(--red); }
+    .lead { color: #3f4b5f; font-size: 1.12rem; line-height: 1.65; }
+    .mini-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .mini-item {
+      display: flex; gap: 9px; align-items: flex-start;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px;
+      font-weight: 700;
+    }
+    .field-label { display:block; font-weight:900; margin-bottom:7px; }
+    .name-input {
+      width: 100%; padding: 15px 16px; border: 2px solid #dbe3ee; border-radius: 15px;
+      background: white;
+    }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top: 16px; }
+    .btn {
+      border: 0;
+      border-radius: 15px;
+      padding: 13px 18px;
+      font-weight: 900;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.02); }
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      box-shadow: 0 10px 22px rgba(220,38,38,.28);
+    }
+    .btn-gold {
+      color: #332100;
+      background: linear-gradient(135deg, #ffd84e, var(--gold));
+      box-shadow: 0 10px 22px rgba(251,191,36,.28);
+    }
+    .btn-light { background: #edf2f7; color: var(--ink); }
+    .btn-outline { background: white; color: var(--ink); border: 2px solid #dbe3ee; }
+    .btn-success { background: var(--green); color: white; }
+    .btn-danger { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+    .btn[disabled] { opacity: .5; cursor: not-allowed; transform:none; }
+
+    .hero-visual {
+      position: relative;
+      min-height: 530px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255,255,255,.95), transparent 30%),
+        linear-gradient(180deg,#8bd2ff 0%,#dff4ff 58%,#a6d494 58%);
+      overflow: hidden;
+    }
+    .sun {
+      position: absolute; width: 105px; height: 105px; border-radius: 50%;
+      background: #ffd84e; top: 42px; right: 44px; box-shadow: 0 0 45px rgba(255,216,78,.75);
+    }
+    .big-plane {
+      position: absolute;
+      top: 180px; left: 50%; transform: translateX(-50%) rotate(-4deg);
+      font-size: 9rem;
+      filter: drop-shadow(0 18px 15px rgba(0,0,0,.18));
+      animation: planeHover 3.5s ease-in-out infinite;
+    }
+    @keyframes planeHover { 50% { transform: translateX(-50%) translateY(-14px) rotate(2deg); } }
+    .hero-runway {
+      position: absolute; left: 8%; right: 8%; bottom: 40px; height: 130px;
+      background: #444; border-radius: 50% 50% 8px 8px / 20% 20% 8px 8px;
+      transform: perspective(400px) rotateX(56deg);
+      box-shadow: 0 18px 30px rgba(0,0,0,.25);
+    }
+    .hero-runway::after {
+      content:""; position:absolute; left:50%; top:10px; bottom:10px; width:8px;
+      transform:translateX(-50%);
+      background: repeating-linear-gradient(180deg, white 0 18px, transparent 18px 34px);
+    }
+    .privacy-note { margin-top:14px; color:var(--muted); font-size:.9rem; line-height:1.5; }
+
+    /* Tutorial */
+    .tutorial-card { max-width: 880px; padding: 34px; margin: 3vh auto 0; }
+    .tutorial-card h2, .result-card h2 { margin-top: 0; font-size: clamp(1.8rem,4vw,3rem); }
+    .steps { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; margin: 26px 0; }
+    .step {
+      text-align:center; padding:22px 16px; border-radius:18px; background:#f8fafc; border:1px solid #e2e8f0;
+    }
+    .step .n {
+      width:42px; height:42px; display:grid; place-items:center; border-radius:50%; margin:0 auto 12px;
+      background:var(--black); color:var(--gold); font-weight:1000;
+    }
+    .step .emoji { font-size:2rem; display:block; margin-bottom:8px; }
+
+    /* Game */
+    #gameScreen { padding-top: 18px; }
+    .runway-viewport {
+      position: relative;
+      max-width: 1300px;
+      margin: 0 auto 18px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 28px rgba(15,23,42,.12);
+      overflow: hidden;
+    }
+    .runway-scroll { overflow-x: auto; scrollbar-width: thin; padding-bottom: 8px; }
+    .runway {
+      position: relative;
+      min-width: 1760px;
+      height: 160px;
+      background: linear-gradient(180deg,#525252,#303030);
+      border-radius: 18px;
+      border: 8px solid #f3f4f6;
+      overflow: visible;
+    }
+    .runway::before {
+      content:""; position:absolute; left:20px; right:20px; top:50%; height:8px; transform:translateY(-50%);
+      background: repeating-linear-gradient(90deg, white 0 36px, transparent 36px 66px);
+      opacity:.95;
+    }
+    .station-list { position:absolute; inset:0 24px; display:flex; justify-content:space-between; align-items:center; }
+    .station-dot {
+      position:relative;
+      width:38px; height:38px; border-radius:50%;
+      display:grid; place-items:center;
+      background:#6b7280; color:white; border:4px solid white;
+      font-weight:1000; font-size:.78rem;
+      box-shadow:0 5px 12px rgba(0,0,0,.28);
+      transition:.25s ease;
+      z-index:3;
+    }
+    .station-dot::after {
+      content:attr(data-short); position:absolute; top:46px; left:50%; transform:translateX(-50%);
+      color:white; font-size:.7rem; width:86px; text-align:center; font-weight:800;
+      text-shadow:0 1px 2px #000;
+    }
+    .station-dot.done { background:var(--green); }
+    .station-dot.current {
+      background:var(--gold); color:#2b1b00; transform:scale(1.18);
+      box-shadow:0 0 0 7px rgba(251,191,36,.25),0 6px 16px rgba(0,0,0,.35);
+    }
+    .station-dot.locked { opacity:.78; }
+    .plane-marker {
+      position:absolute;
+      top:4px;
+      left:24px;
+      font-size:3rem;
+      filter:drop-shadow(0 6px 5px rgba(0,0,0,.3));
+      transform:translateX(-50%);
+      transition:left 1s cubic-bezier(.2,.75,.2,1), transform .45s ease;
+      z-index:10;
+    }
+    .plane-marker.lift { transform:translateX(-50%) translateY(-22px) rotate(-8deg); }
+
+    .game-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);
+      gap:18px;
+      align-items:start;
+    }
+    .station-card { padding: 28px; min-height: 520px; }
+    .station-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .station-badge {
+      display:inline-flex; align-items:center; gap:8px; background:var(--black); color:var(--gold);
+      border-radius:999px; padding:8px 13px; font-weight:1000;
+    }
+    .approx-badge { color:#7c2d12; background:#ffedd5; border-radius:999px; padding:7px 10px; font-weight:800; font-size:.78rem; }
+    .target {
+      min-height: 105px;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      margin: 20px 0 8px;
+      padding: 18px;
+      background: linear-gradient(135deg, #fffdf5, #fff7d6);
+      border: 2px solid #f9d768;
+      border-radius: 20px;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      font-weight:1000;
+      line-height:1.14;
+    }
+    .translation { text-align:center; color:var(--muted); min-height:24px; margin-bottom:18px; }
+    .audio-row, .record-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .mic-button {
+      width:104px; height:104px; margin:20px auto 10px; border-radius:50%; border:8px solid #fee2e2;
+      display:grid; place-items:center; background:linear-gradient(135deg,#ef4444,#991b1b); color:white;
+      font-size:2.5rem; box-shadow:0 12px 30px rgba(220,38,38,.35);
+      transition:.2s ease;
+    }
+    .mic-button:hover { transform:scale(1.03); }
+    .mic-button.listening { animation:micPulse 1.25s infinite; }
+    @keyframes micPulse {
+      0% { box-shadow:0 0 0 0 rgba(220,38,38,.42),0 12px 30px rgba(220,38,38,.35); }
+      70% { box-shadow:0 0 0 24px rgba(220,38,38,0),0 12px 30px rgba(220,38,38,.35); }
+      100% { box-shadow:0 0 0 0 rgba(220,38,38,0),0 12px 30px rgba(220,38,38,.35); }
+    }
+    .status-line { text-align:center; font-weight:900; min-height:28px; }
+    .status-line.listening { color:var(--red); }
+    .status-line.analysing { color:#7c3aed; }
+    .wave-wrap {
+      height:70px; margin:12px 0 4px; border-radius:16px; background:#f8fafc; border:1px solid #e2e8f0;
+      overflow:hidden;
+    }
+    #waveCanvas { width:100%; height:100%; display:block; }
+    .fallback-box { margin-top:16px; padding:14px; border-radius:14px; background:#fff7ed; border:1px solid #fed7aa; }
+    .fallback-box input { width:100%; margin-top:8px; padding:12px; border-radius:12px; border:1px solid #cbd5e1; }
+
+    .feedback-card { padding: 24px; min-height: 520px; }
+    .feedback-card h3 { margin-top:0; }
+    .empty-feedback {
+      min-height:400px; display:grid; place-items:center; text-align:center; color:var(--muted); padding:30px;
+    }
+    .score-ring {
+      --score: 0;
+      width:128px; height:128px; border-radius:50%; margin:4px auto 16px;
+      display:grid; place-items:center;
+      background: conic-gradient(var(--green) calc(var(--score) * 1%), #e5e7eb 0);
+      position:relative;
+    }
+    .score-ring::after { content:""; position:absolute; inset:12px; border-radius:50%; background:white; }
+    .score-ring strong { position:relative; z-index:1; font-size:2.15rem; }
+    .level-label { text-align:center; font-weight:1000; margin-bottom:15px; }
+    .recognized-box, .tip-box {
+      border-radius:14px; padding:13px; margin:10px 0; background:#f8fafc; border:1px solid #e2e8f0;
+    }
+    .tip-box { background:#fffbea; border-color:#fde68a; }
+    .feedback-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+    .meta-box { padding:12px; border-radius:14px; background:#f8fafc; border:1px solid #e2e8f0; }
+    .meta-box b { display:block; margin-bottom:5px; }
+    .word-feedback { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+    .word-chip { padding:7px 10px; border-radius:10px; font-weight:900; }
+    .word-chip.good { background:var(--green-soft); color:#166534; }
+    .word-chip.warn { background:var(--yellow-soft); color:#854d0e; }
+    .word-chip.bad { background:var(--danger-soft); color:#991b1b; }
+    .feedback-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:15px; }
+
+    .notice {
+      max-width:1160px; margin:16px auto 0; padding:12px 16px; border-radius:14px;
+      background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.95); color:#475569;
+    }
+
+    /* Result / teacher */
+    .result-card { max-width: 1020px; padding:34px; margin:2vh auto 0; }
+    .celebration { text-align:center; font-size:5rem; animation:planeHover 3s ease-in-out infinite; }
+    .summary-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:20px 0; }
+    .summary-box { padding:18px; border-radius:16px; text-align:center; background:#f8fafc; border:1px solid #e2e8f0; }
+    .summary-box b { display:block; font-size:1.65rem; margin-bottom:4px; }
+    .result-columns { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:18px; }
+    .result-panel { padding:18px; border-radius:16px; background:#fffdf5; border:1px solid #fde68a; }
+    .result-panel ul { padding-left:20px; line-height:1.6; }
+    .result-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:22px; }
+
+    .modal {
+      position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:18px;
+      background:rgba(15,23,42,.62); backdrop-filter:blur(7px);
+    }
+    .modal-card {
+      width:min(1050px,96vw); max-height:88vh; overflow:auto; background:white; border-radius:24px; padding:24px;
+      box-shadow:0 28px 80px rgba(0,0,0,.35);
+    }
+    .modal-head { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .history-table { width:100%; border-collapse:collapse; min-width:720px; }
+    .history-table th, .history-table td { padding:11px; text-align:left; border-bottom:1px solid #e2e8f0; }
+    .table-scroll { overflow:auto; }
+    .teacher-comment { width:100%; min-height:90px; padding:12px; border-radius:12px; border:1px solid #cbd5e1; }
+
+    .toast {
+      position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(30px);
+      z-index:200; background:#111827; color:white; border-radius:999px; padding:12px 18px; font-weight:800;
+      opacity:0; pointer-events:none; transition:.25s ease;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);
+    }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .topbar { grid-template-columns: 1fr auto auto; }
+      .stat-pill.station-pill { display:none; }
+      .toolbar { grid-column:auto; }
+      .hero { grid-template-columns:1fr; }
+      .hero-visual { min-height:360px; }
+      .big-plane { top:90px; font-size:7rem; }
+      .steps { grid-template-columns:1fr 1fr; }
+      .game-grid { grid-template-columns:1fr; }
+      .feedback-card { min-height:auto; }
+      .summary-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .topbar { padding:10px; gap:7px; }
+      .brand-text { font-size:.88rem; }
+      .flag-mark { width:30px; height:20px; }
+      .stat-pill { padding:7px 9px; font-size:.82rem; }
+      .timer-pill { display:none; }
+      .toolbar .icon-btn:nth-child(2) { display:none; }
+      .hero-copy, .tutorial-card, .station-card, .feedback-card, .result-card { padding:20px; }
+      .mini-list, .steps, .summary-grid, .result-columns, .feedback-meta { grid-template-columns:1fr; }
+      .target { font-size:1.75rem; }
+      .audio-row .btn, .feedback-actions .btn, .result-actions .btn { flex:1 1 100%; }
+      .screen { padding-left:10px; padding-right:10px; }
+    }
+
+    @media print {
+      body { background:white; }
+      .topbar, #startScreen, #tutorialScreen, #gameScreen, .result-actions, .cloud, .toast { display:none !important; }
+      #resultScreen { display:block !important; padding:0; }
+      .result-card { box-shadow:none; border:0; max-width:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="flag-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-text">Aussprache-Flug A1</div>
+      </div>
+      <div class="stat-pill score-pill">⭐ <span id="scoreText">0</span><span class="sr-only">Punkte</span></div>
+      <div class="stat-pill timer-pill">⏱️ <span id="timerText">00:00</span></div>
+      <div class="stat-pill station-pill">🛫 <span id="stationText">Station 1/23</span></div>
+      <div class="toolbar">
+        <button class="icon-btn" id="soundToggle" title="Ton ein/aus" aria-label="Ton ein oder aus">🔊</button>
+        <button class="icon-btn" id="teacherBtn" title="Lehrkraft-Modus" aria-label="Lehrkraft-Modus öffnen">👩‍🏫</button>
+        <button class="icon-btn" id="restartBtn" title="Neu starten" aria-label="Aktivität neu starten">↻</button>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="topProgress"></div></div>
+    </header>
+
+    <main>
+      <section class="screen" id="startScreen">
+        <div class="hero glass-card">
+          <div class="hero-copy">
+            <div class="eyebrow">✈️ Aussprachetraining · A1</div>
+            <h1>Aussprache-<span>Flug</span> A1</h1>
+            <p class="lead"><strong>Willkommen!</strong> Sprich die deutschen Wörter und Sätze richtig aus. Für jede bestandene Station bekommst du 10 Punkte. Hilf dem Flugzeug, alle 23 Stationen zu erreichen!</p>
+            <div class="mini-list">
+              <div class="mini-item">🎧 Modell anhören</div>
+              <div class="mini-item">🎙️ Satz sprechen</div>
+              <div class="mini-item">📊 Feedback erhalten</div>
+              <div class="mini-item">🛫 Weiterfliegen</div>
+            </div>
+            <label class="field-label" for="learnerName">Dein Name</label>
+            <input class="name-input" id="learnerName" autocomplete="name" placeholder="z. B. Minh Anh" maxlength="60" />
+            <div class="hero-actions">
+              <button class="btn btn-outline" id="soundTestBtn">🔊 Ton testen</button>
+              <button class="btn btn-outline" id="micTestBtn">🎙️ Mikrofon testen</button>
+              <button class="btn btn-primary" id="startBtn">Flug starten →</button>
+            </div>
+            <p class="privacy-note">🔒 Deine Aufnahme wird standardmäßig nur während dieser Sitzung verarbeitet und nicht dauerhaft gespeichert. Browser-Spracherkennung liefert eine <strong>ungefähre</strong>, keine phonetisch perfekte Bewertung.</p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="sun"></div>
+            <div class="big-plane">✈️</div>
+            <div class="hero-runway"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="tutorialScreen">
+        <div class="tutorial-card glass-card">
+          <div class="eyebrow">Kurze Anleitung</div>
+          <h2>So funktioniert dein Aussprache-Flug</h2>
+          <div class="steps">
+            <div class="step"><div class="n">1</div><span class="emoji">🎧</span><b>Höre zu</b><p>Normal oder langsam.</p></div>
+            <div class="step"><div class="n">2</div><span class="emoji">🎙️</span><b>Drücke das Mikrofon</b><p>Erlaube den Zugriff.</p></div>
+            <div class="step"><div class="n">3</div><span class="emoji">🗣️</span><b>Sprich deutlich</b><p>Nicht zu schnell.</p></div>
+            <div class="step"><div class="n">4</div><span class="emoji">📊</span><b>Lies das Feedback</b><p>Achte auf Wörter und Endungen.</p></div>
+            <div class="step"><div class="n">5</div><span class="emoji">🔁</span><b>Wiederhole</b><p>Ab 70 Punkten geht es weiter.</p></div>
+            <div class="step"><div class="n">6</div><span class="emoji">🛫</span><b>Fliege weiter</b><p>Erreiche alle 23 Stationen.</p></div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-light" id="backToStartBtn">← Zurück</button>
+            <button class="btn btn-primary" id="beginGameBtn">Zur ersten Station →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen hidden" id="gameScreen">
+        <div class="runway-viewport">
+          <div class="runway-scroll" id="runwayScroll">
+            <div class="runway" id="runway">
+              <div class="station-list" id="stationList"></div>
+              <div class="plane-marker" id="planeMarker" aria-hidden="true">✈️</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-grid">
+          <article class="station-card glass-card">
+            <div class="station-heading">
+              <span class="station-badge" id="stationBadge">Station 1</span>
+              <span class="approx-badge">ungefähre Bewertung</span>
+            </div>
+            <div class="target" id="targetText">Woher kommen Sie?</div>
+            <div class="translation" id="translationText"></div>
+
+            <div class="audio-row">
+              <button class="btn btn-gold" id="normalAudioBtn">🔊 Normal anhören</button>
+              <button class="btn btn-outline" id="slowAudioBtn">🐢 Langsam anhören</button>
+            </div>
+
+            <button class="mic-button" id="recordBtn" aria-label="Aufnahme starten">🎙️</button>
+            <div class="status-line" id="recordStatus">Bereit. Drücke das Mikrofon.</div>
+            <div class="wave-wrap"><canvas id="waveCanvas" width="900" height="150"></canvas></div>
+            <div class="record-row">
+              <button class="btn btn-light hidden" id="stopBtn">⏹ Aufnahme stoppen</button>
+              <button class="btn btn-danger" id="deleteAudioBtn">🗑 Aufnahme löschen</button>
+            </div>
+
+            <div class="fallback-box hidden" id="fallbackBox">
+              <strong>Spracherkennung ist hier nicht verfügbar.</strong>
+              <div>Sprich den Satz, höre deine Aufnahme an und gib danach ein, was der Browser verstanden haben soll.</div>
+              <input id="manualTranscript" placeholder="Erkannten Satz eingeben" />
+              <button class="btn btn-light" id="manualCheckBtn" style="margin-top:8px">Text prüfen</button>
+            </div>
+          </article>
+
+          <aside class="feedback-card glass-card">
+            <div id="emptyFeedback" class="empty-feedback">
+              <div>
+                <div style="font-size:4rem">🧑‍🏫</div>
+                <h3>Dein Feedback erscheint hier</h3>
+                <p>Höre zuerst zu und sprich dann den Satz deutlich ins Mikrofon.</p>
+              </div>
+            </div>
+
+            <div id="feedbackContent" class="hidden">
+              <div class="score-ring" id="scoreRing"><strong id="attemptScore">0</strong></div>
+              <div class="level-label" id="levelLabel">–</div>
+              <div class="recognized-box"><b>Erkannt:</b><div id="recognizedText">–</div></div>
+              <div class="word-feedback" id="wordFeedback"></div>
+              <div class="feedback-meta">
+                <div class="meta-box"><b>Vollständigkeit</b><span id="completenessText">–</span></div>
+                <div class="meta-box"><b>Sprechfluss</b><span id="fluencyText">–</span></div>
+              </div>
+              <div class="tip-box"><b>Tipp:</b><div id="tipText">–</div></div>
+              <audio id="playback" controls class="hidden" style="width:100%; margin-top:10px"></audio>
+              <div class="feedback-actions">
+                <button class="btn btn-outline" id="listenAgainBtn">🔊 Noch einmal hören</button>
+                <button class="btn btn-light" id="tryAgainBtn">🔁 Noch einmal sprechen</button>
+                <button class="btn btn-success hidden" id="nextBtn">Weiterfliegen →</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="notice">ℹ️ Für die beste Spracherkennung nutze eine aktuelle Version von Chrome oder Edge und erlaube den Mikrofonzugriff. Die Bewertung kombiniert Wortähnlichkeit, Vollständigkeit, Erkennungs-Konfidenz und Sprechdauer.</div>
+      </section>
+
+      <section class="screen hidden" id="resultScreen">
+        <div class="result-card glass-card">
+          <div class="celebration">🛫✨</div>
+          <div style="text-align:center">
+            <div class="eyebrow">Flug erfolgreich beendet</div>
+            <h2>Herzlichen Glückwunsch!</h2>
+            <p class="lead" id="congratsText">Du hast alle Stationen erreicht.</p>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-box"><b id="finalScore">0</b>Punkte</div>
+            <div class="summary-box"><b id="finalTime">00:00</b>Zeit</div>
+            <div class="summary-box"><b id="finalAttempts">0</b>Versuche</div>
+            <div class="summary-box"><b id="finalAverage">0</b>Ø Aussprache</div>
+          </div>
+          <div class="result-columns">
+            <div class="result-panel"><h3>✅ Starke Stationen</h3><ul id="strongList"></ul></div>
+            <div class="result-panel"><h3>🎯 Noch üben</h3><ul id="difficultList"></ul></div>
+          </div>
+          <div class="result-panel" style="margin-top:16px"><h3>🧑‍🏫 Persönliche Empfehlung</h3><p id="recommendationText"></p></div>
+          <div class="result-actions">
+            <button class="btn btn-gold" id="practiceDifficultBtn">🎯 Schwierige Wörter üben</button>
+            <button class="btn btn-outline" id="downloadBtn">⬇ Ergebnis herunterladen</button>
+            <button class="btn btn-outline" id="printBtn">🖨 Drucken</button>
+            <button class="btn btn-primary" id="replayBtn">↻ Noch einmal fliegen</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="teacherModal" role="dialog" aria-modal="true" aria-labelledby="teacherTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><div class="eyebrow">Lehrkraft-Modus</div><h2 id="teacherTitle">Lernfortschritt</h2></div>
+        <button class="icon-btn" id="closeTeacherBtn" style="background:#e2e8f0;color:#111">✕</button>
+      </div>
+      <p>Gespeichert werden nur Ergebnisdaten im Browser. Sprachaufnahmen werden nicht dauerhaft gespeichert.</p>
+      <div class="table-scroll">
+        <table class="history-table">
+          <thead><tr><th>Name</th><th>Datum</th><th>Punkte</th><th>Zeit</th><th>Versuche</th><th>Ø</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <h3>Kommentar der Lehrkraft</h3>
+      <textarea class="teacher-comment" id="teacherComment" placeholder="Kurzer Kommentar für die Lernenden …"></textarea>
+      <div class="hero-actions">
+        <button class="btn btn-light" id="saveCommentBtn">Kommentar speichern</button>
+        <button class="btn btn-danger" id="clearHistoryBtn">Verlauf löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    'use strict';
+
+    const stations = [
+      {text:'Woher kommen Sie?', vi:'Ngài/Anh/Chị đến từ đâu?', focus:['woher','kommen','sie'], hint:'Achte auf die Endung -en in „kommen“ und auf eine klare Frageintonation.'},
+      {text:'Woher kommst du?', vi:'Bạn đến từ đâu?', focus:['woher','kommst'], hint:'Sprich das -st in „kommst“ hörbar, aber nicht zu stark.'},
+      {text:'Welche Sprachen sprechen Sie?', vi:'Ngài/Anh/Chị nói những ngôn ngữ nào?', focus:['sprachen','sprechen'], hint:'Achte auf „Sprachen“ im Plural und auf das ch in „sprechen“.'},
+      {text:'Welche Sprachen sprichst du?', vi:'Bạn nói những ngôn ngữ nào?', focus:['sprachen','sprichst'], hint:'Sprich „sprichst“ langsam: sprich-st. Das ch und das -st müssen hörbar sein.'},
+      {text:'Wo wohnen Sie?', vi:'Ngài/Anh/Chị sống ở đâu?', focus:['wohnen'], hint:'Das o in „wohnen“ ist lang. Sprich: woh-nen.'},
+      {text:'Wo wohnst du?', vi:'Bạn sống ở đâu?', focus:['wohnst'], hint:'Das o ist lang; die Endung -st soll hörbar bleiben.'},
+      {text:'Ich komme aus Vietnam.', vi:'Tôi đến từ Việt Nam.', focus:['ich','komme','vietnam'], hint:'Sprich „ich“ mit einem weichen ch-Laut und betone Vietnam natürlich.'},
+      {text:'Ich spreche Vietnamesisch und Deutsch.', vi:'Tôi nói tiếng Việt và tiếng Đức.', focus:['spreche','vietnamesisch','deutsch'], hint:'Teile das lange Wort „Vietnamesisch“ in Silben und sprich „Deutsch“ mit tsch am Ende.'},
+      {text:'Ich wohne in Nghe An.', vi:'Tôi sống ở Nghệ An.', focus:['wohne','nghe an'], hint:'Sprich „wohne“ mit langem o. Der Ortsname darf vietnamesisch ausgesprochen werden.'},
+      {text:'Woher kommt er?', vi:'Anh ấy đến từ đâu?', focus:['woher','kommt'], hint:'Achte auf das hörbare t am Ende von „kommt“.'},
+      {text:'Er kommt aus Deutschland.', vi:'Anh ấy đến từ Đức.', focus:['kommt','deutschland'], hint:'Betone „Deutsch“ in Deutschland und sprich tsch deutlich.'},
+      {text:'Welche Sprachen spricht er?', vi:'Anh ấy nói những ngôn ngữ nào?', focus:['sprachen','spricht'], hint:'Achte auf Plural „Sprachen“ und auf das t am Ende von „spricht“.'},
+      {text:'Er spricht Deutsch, Spanisch und Englisch.', vi:'Anh ấy nói tiếng Đức, Tây Ban Nha và Anh.', focus:['spricht','deutsch','spanisch','englisch'], hint:'Sprich die drei Sprachen getrennt und setze kurze, natürliche Pausen.'},
+      {text:'Wo wohnt er?', vi:'Anh ấy sống ở đâu?', focus:['wohnt'], hint:'Das o ist lang; das t am Ende von „wohnt“ muss hörbar sein.'},
+      {text:'Er wohnt in Frankfurt.', vi:'Anh ấy sống ở Frankfurt.', focus:['wohnt','frankfurt'], hint:'Sprich „Frankfurt“ mit klaren Silben: Frank-furt.'},
+      {text:'Wie heißt sie?', vi:'Cô ấy tên là gì?', focus:['heißt'], hint:'„heißt“ enthält den Doppellaut ei. Sprich ungefähr: haist.'},
+      {text:'Sie heißt Marie Becker.', vi:'Cô ấy tên là Marie Becker.', focus:['heißt','marie','becker'], hint:'Betone Marie auf der zweiten Silbe und sprich Becker klar in zwei Silben.'},
+      {text:'Wer ist sie?', vi:'Cô ấy là ai?', focus:['wer','ist'], hint:'Sprich „wer“ mit langem e und stelle die Frage klar.'},
+      {text:'Sie ist Marie Becker.', vi:'Cô ấy là Marie Becker.', focus:['marie','becker'], hint:'Sprich den Namen ruhig und trenne Vor- und Nachnamen leicht.'},
+      {text:'Deutschland', vi:'Nước Đức', focus:['deutschland'], hint:'Betone die erste Silbe: DEUTSCH-land. Das „tsch“ soll deutlich sein.'},
+      {text:'Spanien', vi:'Tây Ban Nha', focus:['spanien'], hint:'Sprich in drei Silben: Spa-ni-en. Die Betonung liegt am Anfang.'},
+      {text:'Englisch', vi:'Tiếng Anh', focus:['englisch'], hint:'Betone die erste Silbe: ENG-lisch. Das sch am Ende ist weich.'},
+      {text:'Deutsch', vi:'Tiếng Đức', focus:['deutsch'], hint:'Sprich den Doppellaut eu und die Endung tsch deutlich.'}
+    ];
+
+    const $ = id => document.getElementById(id);
+    const els = {
+      startScreen:$('startScreen'), tutorialScreen:$('tutorialScreen'), gameScreen:$('gameScreen'), resultScreen:$('resultScreen'),
+      learnerName:$('learnerName'), scoreText:$('scoreText'), timerText:$('timerText'), stationText:$('stationText'), topProgress:$('topProgress'),
+      stationList:$('stationList'), planeMarker:$('planeMarker'), runwayScroll:$('runwayScroll'), stationBadge:$('stationBadge'), targetText:$('targetText'), translationText:$('translationText'),
+      recordBtn:$('recordBtn'), stopBtn:$('stopBtn'), recordStatus:$('recordStatus'), waveCanvas:$('waveCanvas'), fallbackBox:$('fallbackBox'), manualTranscript:$('manualTranscript'),
+      emptyFeedback:$('emptyFeedback'), feedbackContent:$('feedbackContent'), scoreRing:$('scoreRing'), attemptScore:$('attemptScore'), levelLabel:$('levelLabel'), recognizedText:$('recognizedText'), wordFeedback:$('wordFeedback'), completenessText:$('completenessText'), fluencyText:$('fluencyText'), tipText:$('tipText'), playback:$('playback'), nextBtn:$('nextBtn'),
+      teacherModal:$('teacherModal'), historyBody:$('historyBody'), teacherComment:$('teacherComment'), toast:$('toast')
+    };
+
+    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let mediaRecorder = null;
+    let mediaStream = null;
+    let audioChunks = [];
+    let audioContext = null;
+    let analyser = null;
+    let waveAnimation = null;
+    let currentAudioUrl = null;
+    let isRecording = false;
+    let soundOn = true;
+    let timerInterval = null;
+    let startTime = null;
+    let elapsedBeforeStart = 0;
+    let currentIndex = 0;
+    let score = 0;
+    let totalAttempts = 0;
+    let completed = new Set();
+    let sessionResults = stations.map(() => ({attempts:0, best:0, scores:[], transcripts:[], duration:0}));
+    let learner = '';
+    let difficultMode = false;
+    let difficultQueue = [];
+    let speechStartTime = 0;
+    let lastRecognitionConfidence = 0;
+
+    function showScreen(screen) {
+      [els.startScreen, els.tutorialScreen, els.gameScreen, els.resultScreen].forEach(s => s.classList.add('hidden'));
+      screen.classList.remove('hidden');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function toast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => els.toast.classList.remove('show'), 2200);
+    }
+
+    function speak(text, rate=0.9) {
+      if (!soundOn || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE'; u.rate = rate; u.pitch = 1;
+      const voices = speechSynthesis.getVoices();
+      const preferred = voices.find(v => /^de(-|_)/i.test(v.lang) && /Google|Microsoft|Anna|Katja|German/i.test(v.name)) || voices.find(v => /^de(-|_)/i.test(v.lang));
+      if (preferred) u.voice = preferred;
+      speechSynthesis.speak(u);
+    }
+
+    function playTone(type='success') {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        const now = ctx.currentTime;
+        osc.type = type === 'success' ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(type === 'success' ? 520 : 220, now);
+        if (type === 'success') osc.frequency.exponentialRampToValueAtTime(820, now+.22);
+        else osc.frequency.exponentialRampToValueAtTime(170, now+.18);
+        gain.gain.setValueAtTime(.001, now);
+        gain.gain.exponentialRampToValueAtTime(.12, now+.02);
+        gain.gain.exponentialRampToValueAtTime(.001, now+.32);
+        osc.start(now); osc.stop(now+.34);
+        setTimeout(() => ctx.close(), 450);
+      } catch (_) {}
+    }
+
+    function normalize(text) {
+      return text.toLowerCase()
+        .replace(/ß/g,'ss')
+        .replace(/[.,!?;:„“"'’]/g,'')
+        .replace(/\s+/g,' ')
+        .trim();
+    }
+
+    function tokenize(text) { return normalize(text).split(' ').filter(Boolean); }
+
+    function levenshtein(a,b) {
+      const m=a.length, n=b.length;
+      const dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+      for(let i=0;i<=m;i++) dp[i][0]=i;
+      for(let j=0;j<=n;j++) dp[0][j]=j;
+      for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) {
+        dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+      }
+      return dp[m][n];
+    }
+
+    function similarity(a,b) {
+      a=normalize(a); b=normalize(b);
+      if(!a && !b) return 1;
+      return 1 - levenshtein(a,b)/Math.max(a.length,b.length,1);
+    }
+
+    function alignWords(target, spoken) {
+      const t=tokenize(target), s=tokenize(spoken);
+      const used=new Set();
+      return t.map(word => {
+        let best=-1, bestSim=0;
+        s.forEach((sw,i)=>{
+          if(used.has(i)) return;
+          const sim=similarity(word,sw);
+          if(sim>bestSim){bestSim=sim;best=i;}
+        });
+        if(best>=0 && bestSim>=.43) used.add(best);
+        return {word, status: bestSim>=.88?'good':bestSim>=.62?'warn':'bad', similarity:bestSim, matched: best>=0?s[best]:''};
+      });
+    }
+
+    function estimateExpectedDuration(text) {
+      const words = tokenize(text).length;
+      return Math.max(1.2, words * .62);
+    }
+
+    function assess(target, spoken, confidence=.65, duration=0) {
+      const targetWords=tokenize(target), spokenWords=tokenize(spoken);
+      const charSim=similarity(target,spoken);
+      const aligned=alignWords(target,spoken);
+      const goodCount=aligned.filter(x=>x.status==='good').length;
+      const warnCount=aligned.filter(x=>x.status==='warn').length;
+      const wordScore=(goodCount + warnCount*.58)/Math.max(targetWords.length,1);
+      const completeness=Math.min(1, spokenWords.length/Math.max(targetWords.length,1));
+      const extraPenalty=Math.max(0,(spokenWords.length-targetWords.length)*.04);
+      const expected=estimateExpectedDuration(target);
+      const ratio=duration>0?duration/expected:1;
+      const fluency=Math.max(.35, 1-Math.min(Math.abs(ratio-1)*.35,.65));
+      const conf=Math.max(.35,Math.min(1,confidence||.55));
+      let raw=(charSim*.40 + wordScore*.32 + completeness*.12 + fluency*.09 + conf*.07 - extraPenalty)*100;
+      if(normalize(target)===normalize(spoken)) raw=Math.max(raw,92);
+      if(!spoken.trim()) raw=0;
+      const score=Math.round(Math.max(0,Math.min(100,raw)));
+      return {score,charSim,aligned,completeness,fluency,extraWords:Math.max(0,spokenWords.length-targetWords.length),missingWords:Math.max(0,targetWords.length-spokenWords.length)};
+    }
+
+    function getLevel(score) {
+      if(score>=90) return ['Ausgezeichnet','Sehr gut! Deine Aussprache ist sehr klar.'];
+      if(score>=80) return ['Sehr gut','Super gemacht! Nur kleine Verbesserungen sind nötig.'];
+      if(score>=70) return ['Akzeptabel','Gut verständlich. Du darfst weiterfliegen.'];
+      if(score>=50) return ['Noch üben','Fast richtig! Höre noch einmal zu und sprich langsamer.'];
+      return ['Bitte noch einmal','Sprich den Satz langsam und vollständig. Du schaffst das!'];
+    }
+
+    function makeTip(station, assessment) {
+      const bad=assessment.aligned.filter(x=>x.status==='bad').map(x=>x.word);
+      const warn=assessment.aligned.filter(x=>x.status==='warn').map(x=>x.word);
+      if(assessment.missingWords>0) return `Es fehlen wahrscheinlich ${assessment.missingWords} Wort/Wörter. Sprich den ganzen Satz: „${station.text}“`;
+      if(assessment.extraWords>0) return 'Du hast zusätzliche Wörter gesprochen. Wiederhole nur den Satz auf der Karte.';
+      if(bad.length) return `Übe besonders: ${bad.join(', ')}. ${station.hint}`;
+      if(warn.length) return `Fast richtig. Achte noch auf: ${warn.join(', ')}. ${station.hint}`;
+      return station.hint;
+    }
+
+    function renderStations() {
+      els.stationList.innerHTML='';
+      stations.forEach((st,i)=>{
+        const d=document.createElement('div');
+        d.className='station-dot locked';
+        d.textContent=i+1;
+        d.dataset.short=st.text.length>16?st.text.slice(0,14)+'…':st.text;
+        d.title=st.text;
+        els.stationList.appendChild(d);
+      });
+      updateRunway();
+    }
+
+    function updateRunway() {
+      [...els.stationList.children].forEach((d,i)=>{
+        d.classList.toggle('done',completed.has(i));
+        d.classList.toggle('current',i===currentIndex);
+        d.classList.toggle('locked',i!==currentIndex && !completed.has(i));
+      });
+      const dots=[...els.stationList.children];
+      const currentDot=dots[currentIndex];
+      if(currentDot){
+        const runwayRect=$('runway').getBoundingClientRect();
+        const dotRect=currentDot.getBoundingClientRect();
+        const left=dotRect.left-runwayRect.left+dotRect.width/2;
+        els.planeMarker.style.left=left+'px';
+        setTimeout(()=>{
+          const scrollTarget=Math.max(0,left-els.runwayScroll.clientWidth/2);
+          els.runwayScroll.scrollTo({left:scrollTarget,behavior:'smooth'});
+        },250);
+      }
+    }
+
+    function updateTopbar() {
+      els.scoreText.textContent=score;
+      els.stationText.textContent=`Station ${currentIndex+1}/${stations.length}`;
+      const progress=completed.size/stations.length*100;
+      els.topProgress.style.width=progress+'%';
+    }
+
+    function loadStation(index) {
+      currentIndex=index;
+      const st=stations[index];
+      els.stationBadge.textContent=`Station ${index+1}`;
+      els.targetText.textContent=st.text;
+      els.translationText.textContent=st.vi;
+      resetFeedback();
+      updateTopbar();
+      updateRunway();
+    }
+
+    function resetFeedback() {
+      els.emptyFeedback.classList.remove('hidden');
+      els.feedbackContent.classList.add('hidden');
+      els.nextBtn.classList.add('hidden');
+      els.recordStatus.textContent='Bereit. Drücke das Mikrofon.';
+      els.recordStatus.className='status-line';
+      els.manualTranscript.value='';
+    }
+
+    function addScore(delta) {
+      score=Math.max(0,score+delta);
+      updateTopbar();
+      const pop=document.createElement('span');
+      pop.className='score-pop';
+      pop.textContent=(delta>0?'+':'')+delta;
+      pop.style.color=delta>0?'#86efac':'#fca5a5';
+      document.querySelector('.score-pill').appendChild(pop);
+      setTimeout(()=>pop.remove(),950);
+    }
+
+    function formatTime(ms) {
+      const total=Math.floor(ms/1000);
+      const min=String(Math.floor(total/60)).padStart(2,'0');
+      const sec=String(total%60).padStart(2,'0');
+      return `${min}:${sec}`;
+    }
+
+    function startTimer() {
+      if(timerInterval) return;
+      startTime=Date.now()-elapsedBeforeStart;
+      timerInterval=setInterval(()=>{ els.timerText.textContent=formatTime(Date.now()-startTime); },250);
+    }
+
+    function stopTimer() {
+      if(timerInterval){ clearInterval(timerInterval); timerInterval=null; elapsedBeforeStart=Date.now()-startTime; }
+    }
+
+    async function ensureMicrophone() {
+      if(mediaStream) return mediaStream;
+      if(!navigator.mediaDevices?.getUserMedia) throw new Error('unsupported');
+      mediaStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+      return mediaStream;
+    }
+
+    function setupWave(stream) {
+      try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+        const source=audioContext.createMediaStreamSource(stream);
+        analyser=audioContext.createAnalyser(); analyser.fftSize=256;
+        source.connect(analyser);
+        drawWave();
+      } catch(_) {}
+    }
+
+    function drawWave() {
+      cancelAnimationFrame(waveAnimation);
+      const c=els.waveCanvas, ctx=c.getContext('2d');
+      const data=new Uint8Array(analyser?analyser.frequencyBinCount:64);
+      function frame(){
+        waveAnimation=requestAnimationFrame(frame);
+        const w=c.width,h=c.height;
+        ctx.clearRect(0,0,w,h);
+        ctx.fillStyle='#f8fafc'; ctx.fillRect(0,0,w,h);
+        if(analyser) analyser.getByteTimeDomainData(data);
+        ctx.lineWidth=5; ctx.strokeStyle=isRecording?'#dc2626':'#94a3b8'; ctx.beginPath();
+        const slice=w/data.length;
+        data.forEach((v,i)=>{
+          const y=(v/128)*h/2;
+          const x=i*slice;
+          i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        });
+        ctx.stroke();
+      }
+      frame();
+    }
+
+    function clearWave() {
+      cancelAnimationFrame(waveAnimation);
+      const c=els.waveCanvas, ctx=c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.fillStyle='#f8fafc'; ctx.fillRect(0,0,c.width,c.height);
+      ctx.strokeStyle='#cbd5e1'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(0,c.height/2);ctx.lineTo(c.width,c.height/2);ctx.stroke();
+    }
+
+    function initRecognition() {
+      if(!Recognition) { els.fallbackBox.classList.remove('hidden'); return null; }
+      const rec=new Recognition();
+      rec.lang='de-DE'; rec.interimResults=true; rec.continuous=false; rec.maxAlternatives=3;
+      rec.onresult=e=>{
+        let finalText=''; let interim=''; let conf=0;
+        for(let i=e.resultIndex;i<e.results.length;i++){
+          const res=e.results[i];
+          if(res.isFinal){finalText+=res[0].transcript; conf=Math.max(conf,res[0].confidence||0);}
+          else interim+=res[0].transcript;
+        }
+        els.recordStatus.textContent=finalText?`Erkannt: ${finalText}`:`Ich höre zu … ${interim}`;
+        if(finalText){ lastRecognitionConfidence=conf; finishAttempt(finalText,conf); }
+      };
+      rec.onerror=e=>{
+        if(e.error==='not-allowed' || e.error==='service-not-allowed') {
+          els.recordStatus.textContent='Mikrofonzugriff wurde verweigert. Bitte Browser-Einstellungen prüfen.';
+        } else if(e.error==='no-speech') {
+          els.recordStatus.textContent='Keine Sprache erkannt. Bitte noch einmal und etwas lauter.';
+        } else {
+          els.recordStatus.textContent=`Spracherkennung: ${e.error}. Bitte noch einmal.`;
+        }
+        stopRecording(false);
+      };
+      rec.onend=()=>{
+        if(isRecording) stopRecording(false);
+      };
+      return rec;
+    }
+
+    async function startRecording() {
+      if(isRecording) return;
+      startTimer();
+      try {
+        const stream=await ensureMicrophone();
+        setupWave(stream);
+        audioChunks=[];
+        if(window.MediaRecorder){
+          mediaRecorder=new MediaRecorder(stream);
+          mediaRecorder.ondataavailable=e=>{ if(e.data.size) audioChunks.push(e.data); };
+          mediaRecorder.onstop=()=>{
+            if(audioChunks.length){
+              const blob=new Blob(audioChunks,{type:mediaRecorder.mimeType||'audio/webm'});
+              if(currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+              currentAudioUrl=URL.createObjectURL(blob);
+              els.playback.src=currentAudioUrl;
+              els.playback.classList.remove('hidden');
+            }
+          };
+          mediaRecorder.start();
+        }
+        recognition=initRecognition();
+        speechStartTime=performance.now();
+        isRecording=true;
+        els.recordBtn.classList.add('listening');
+        els.stopBtn.classList.remove('hidden');
+        els.recordStatus.textContent='Ich höre zu …';
+        els.recordStatus.className='status-line listening';
+        if(recognition){
+          try{ recognition.start(); }catch(_){}
+        } else {
+          els.fallbackBox.classList.remove('hidden');
+        }
+      } catch(err) {
+        els.recordStatus.textContent=err.message==='unsupported'?'Dieses Gerät unterstützt keine Mikrofonaufnahme.':'Mikrofonzugriff nicht möglich. Bitte Berechtigung prüfen.';
+        els.recordStatus.className='status-line';
+        els.fallbackBox.classList.remove('hidden');
+      }
+    }
+
+    function stopRecording(stopRecognition=true) {
+      if(!isRecording) return;
+      isRecording=false;
+      els.recordBtn.classList.remove('listening');
+      els.stopBtn.classList.add('hidden');
+      if(mediaRecorder && mediaRecorder.state!=='inactive') try{mediaRecorder.stop();}catch(_){}
+      if(stopRecognition && recognition) try{recognition.stop();}catch(_){}
+      els.recordStatus.className='status-line analysing';
+      if(els.recordStatus.textContent.startsWith('Ich höre')) els.recordStatus.textContent='Aussprache wird geprüft …';
+    }
+
+    function finishAttempt(transcript, confidence=.6) {
+      const duration=(performance.now()-speechStartTime)/1000;
+      stopRecording(false);
+      const st=stations[currentIndex];
+      const assessment=assess(st.text,transcript,confidence,duration);
+      totalAttempts++;
+      const r=sessionResults[currentIndex];
+      r.attempts++; r.scores.push(assessment.score); r.transcripts.push(transcript); r.best=Math.max(r.best,assessment.score); r.duration+=duration;
+      renderFeedback(transcript,assessment);
+      if(assessment.score>=70){
+        if(!completed.has(currentIndex)){
+          completed.add(currentIndex); addScore(10); playTone('success');
+        }
+        els.nextBtn.classList.remove('hidden');
+        els.recordStatus.textContent='Sehr gut! Weiter zur nächsten Station.';
+      } else {
+        addScore(-10); playTone('error');
+        els.recordStatus.textContent='Fast richtig. Bitte noch einmal.';
+      }
+      updateRunway();
+    }
+
+    function renderFeedback(transcript,a) {
+      els.emptyFeedback.classList.add('hidden');
+      els.feedbackContent.classList.remove('hidden');
+      els.attemptScore.textContent=a.score;
+      els.scoreRing.style.setProperty('--score',a.score);
+      const [level,message]=getLevel(a.score);
+      els.levelLabel.textContent=`${level} · ${message}`;
+      els.recognizedText.textContent=transcript || 'Keine Sprache erkannt';
+      els.wordFeedback.innerHTML='';
+      a.aligned.forEach(x=>{
+        const span=document.createElement('span');
+        span.className='word-chip '+x.status;
+        span.textContent=x.word;
+        span.title=x.status==='good'?'gut erkannt':x.status==='warn'?`ähnlich erkannt: ${x.matched||'–'}`:'nicht sicher erkannt';
+        els.wordFeedback.appendChild(span);
+      });
+      els.completenessText.textContent=Math.round(a.completeness*100)+' %';
+      els.fluencyText.textContent=a.fluency>.84?'ruhig und passend':a.fluency>.65?'verständlich':'Tempo prüfen';
+      els.tipText.textContent=makeTip(stations[currentIndex],a);
+    }
+
+    function nextStation() {
+      els.planeMarker.classList.add('lift');
+      setTimeout(()=>els.planeMarker.classList.remove('lift'),650);
+      if(difficultMode){
+        const pos=difficultQueue.indexOf(currentIndex);
+        if(pos>=0 && pos<difficultQueue.length-1){ loadStation(difficultQueue[pos+1]); }
+        else { finishGame(); }
+        return;
+      }
+      if(currentIndex<stations.length-1){
+        setTimeout(()=>loadStation(currentIndex+1),450);
+      } else finishGame();
+    }
+
+    function finishGame() {
+      stopTimer();
+      showScreen(els.resultScreen);
+      const scored=sessionResults.filter(r=>r.attempts>0);
+      const avg=Math.round(scored.reduce((s,r)=>s+r.best,0)/Math.max(scored.length,1));
+      $('congratsText').textContent=`${learner || 'Du'} hast alle Stationen erreicht!`;
+      $('finalScore').textContent=score;
+      $('finalTime').textContent=formatTime(elapsedBeforeStart);
+      $('finalAttempts').textContent=totalAttempts;
+      $('finalAverage').textContent=avg;
+
+      const ranked=stations.map((s,i)=>({text:s.text,best:sessionResults[i].best,attempts:sessionResults[i].attempts}));
+      const strong=ranked.filter(x=>x.best>=85).sort((a,b)=>b.best-a.best).slice(0,6);
+      const difficult=ranked.filter(x=>x.best<80 || x.attempts>1).sort((a,b)=>a.best-b.best).slice(0,8);
+      $('strongList').innerHTML=(strong.length?strong:[{text:'Alle bestandenen Sätze',best:avg}]).map(x=>`<li>${escapeHtml(x.text)} – ${x.best} Punkte</li>`).join('');
+      $('difficultList').innerHTML=(difficult.length?difficult:[{text:'Keine besondere Schwierigkeit erkannt',best:avg}]).map(x=>`<li>${escapeHtml(x.text)} – bester Wert: ${x.best}</li>`).join('');
+      $('recommendationText').textContent=buildRecommendation(difficult,avg);
+      difficultQueue=difficult.map(x=>stations.findIndex(s=>s.text===x.text)).filter(i=>i>=0);
+      $('practiceDifficultBtn').disabled=difficultQueue.length===0;
+      saveHistory(avg);
+    }
+
+    function buildRecommendation(difficult,avg){
+      if(avg>=90) return 'Sehr klare Aussprache. Übe jetzt natürliche Satzmelodie und ein flüssiges Sprechtempo.';
+      const joined=difficult.map(x=>x.text).join(' ').toLowerCase();
+      const focus=[];
+      if(/deutsch|spanisch|englisch|sprachen/.test(joined)) focus.push('sch/tsch-Laute');
+      if(/spricht|kommt|wohnt|kommst|wohnst/.test(joined)) focus.push('hörbare Endkonsonanten');
+      if(/wohnen|wohnt|woher/.test(joined)) focus.push('lange Vokale');
+      if(/heißt/.test(joined)) focus.push('Doppellaut „ei“');
+      return `Höre die Modellstimme noch einmal und sprich in kurzen Einheiten. Übe besonders ${focus.length?focus.join(', '):'Wortendungen, Betonung und vollständige Sätze'}.`;
+    }
+
+    function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+
+    function saveHistory(avg){
+      const history=JSON.parse(localStorage.getItem('ausspracheFlugHistory')||'[]');
+      history.unshift({name:learner||'Ohne Name',date:new Date().toLocaleString('de-DE'),score,time:formatTime(elapsedBeforeStart),attempts:totalAttempts,avg,comment:''});
+      localStorage.setItem('ausspracheFlugHistory',JSON.stringify(history.slice(0,50)));
+      renderHistory();
+    }
+
+    function renderHistory(){
+      const history=JSON.parse(localStorage.getItem('ausspracheFlugHistory')||'[]');
+      els.historyBody.innerHTML=history.length?history.map(h=>`<tr><td>${escapeHtml(h.name)}</td><td>${escapeHtml(h.date)}</td><td>${h.score}</td><td>${h.time}</td><td>${h.attempts}</td><td>${h.avg}</td></tr>`).join(''):'<tr><td colspan="6">Noch keine abgeschlossene Runde.</td></tr>';
+      els.teacherComment.value=localStorage.getItem('ausspracheTeacherComment')||'';
+    }
+
+    function resetSession(toStart=true){
+      stopTimer(); elapsedBeforeStart=0; startTime=null; els.timerText.textContent='00:00';
+      currentIndex=0; score=0; totalAttempts=0; completed=new Set(); difficultMode=false; difficultQueue=[];
+      sessionResults=stations.map(()=>({attempts:0,best:0,scores:[],transcripts:[],duration:0}));
+      if(currentAudioUrl){URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=null;}
+      els.playback.removeAttribute('src');els.playback.classList.add('hidden');
+      updateTopbar(); renderStations(); loadStation(0); clearWave();
+      if(toStart) showScreen(els.startScreen);
+    }
+
+    function downloadSummary(){
+      const avg=$('finalAverage').textContent;
+      const lines=[
+        'AUSSPRACHE-FLUG A1 – ERGEBNIS',
+        '================================',
+        `Name: ${learner||'Ohne Name'}`,
+        `Datum: ${new Date().toLocaleString('de-DE')}`,
+        `Punkte: ${score}`,
+        `Zeit: ${formatTime(elapsedBeforeStart)}`,
+        `Versuche: ${totalAttempts}`,
+        `Durchschnitt: ${avg}/100`,
+        '',
+        'STATIONEN',
+        ...stations.map((s,i)=>`${i+1}. ${s.text} | Bester Wert: ${sessionResults[i].best} | Versuche: ${sessionResults[i].attempts}`),
+        '',
+        'Hinweis: Die Browserbewertung ist eine ungefähre Einschätzung und ersetzt keine phonetische Analyse durch eine Lehrkraft.'
+      ];
+      const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+      const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='Aussprache-Flug-A1-Ergebnis.txt'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    // Events
+    $('soundTestBtn').addEventListener('click',()=>speak('Guten Tag! Willkommen beim Aussprache-Flug A eins.',.9));
+    $('micTestBtn').addEventListener('click',async()=>{
+      try{await ensureMicrophone();toast('Mikrofon ist bereit.');}
+      catch(_){toast('Mikrofonzugriff nicht möglich.');}
+    });
+    $('startBtn').addEventListener('click',()=>{
+      learner=els.learnerName.value.trim();
+      if(!learner){els.learnerName.focus();toast('Bitte gib zuerst deinen Namen ein.');return;}
+      showScreen(els.tutorialScreen);
+    });
+    $('backToStartBtn').addEventListener('click',()=>showScreen(els.startScreen));
+    $('beginGameBtn').addEventListener('click',()=>{showScreen(els.gameScreen);loadStation(0);});
+    $('normalAudioBtn').addEventListener('click',()=>speak(stations[currentIndex].text,.9));
+    $('slowAudioBtn').addEventListener('click',()=>speak(stations[currentIndex].text,.62));
+    $('listenAgainBtn').addEventListener('click',()=>speak(stations[currentIndex].text,.75));
+    $('recordBtn').addEventListener('click',startRecording);
+    $('stopBtn').addEventListener('click',()=>stopRecording(true));
+    $('tryAgainBtn').addEventListener('click',()=>{resetFeedback();startRecording();});
+    $('nextBtn').addEventListener('click',nextStation);
+    $('manualCheckBtn').addEventListener('click',()=>{
+      const t=els.manualTranscript.value.trim();
+      if(!t){toast('Bitte gib den erkannten Satz ein.');return;}
+      speechStartTime=performance.now()-estimateExpectedDuration(stations[currentIndex].text)*1000;
+      finishAttempt(t,.55);
+    });
+    $('deleteAudioBtn').addEventListener('click',()=>{
+      if(currentAudioUrl) URL.revokeObjectURL(currentAudioUrl);
+      currentAudioUrl=null;els.playback.removeAttribute('src');els.playback.classList.add('hidden');toast('Aufnahme gelöscht.');
+    });
+    $('soundToggle').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'🔊':'🔇';if(!soundOn)speechSynthesis?.cancel();toast(soundOn?'Ton ist an.':'Ton ist aus.');});
+    $('restartBtn').addEventListener('click',()=>{if(confirm('Möchtest du wirklich neu starten?'))resetSession(true);});
+    $('teacherBtn').addEventListener('click',()=>{renderHistory();els.teacherModal.classList.remove('hidden');});
+    $('closeTeacherBtn').addEventListener('click',()=>els.teacherModal.classList.add('hidden'));
+    $('saveCommentBtn').addEventListener('click',()=>{localStorage.setItem('ausspracheTeacherComment',els.teacherComment.value);toast('Kommentar gespeichert.');});
+    $('clearHistoryBtn').addEventListener('click',()=>{if(confirm('Gesamten Verlauf löschen?')){localStorage.removeItem('ausspracheFlugHistory');renderHistory();}});
+    $('downloadBtn').addEventListener('click',downloadSummary);
+    $('printBtn').addEventListener('click',()=>window.print());
+    $('replayBtn').addEventListener('click',()=>{resetSession(false);showScreen(els.tutorialScreen);});
+    $('practiceDifficultBtn').addEventListener('click',()=>{
+      if(!difficultQueue.length)return;
+      difficultMode=true; completed=new Set(); score=0; totalAttempts=0; elapsedBeforeStart=0; els.timerText.textContent='00:00';
+      showScreen(els.gameScreen);loadStation(difficultQueue[0]);toast('Übungsmodus: schwierige Stationen');
+    });
+    els.teacherModal.addEventListener('click',e=>{if(e.target===els.teacherModal)els.teacherModal.classList.add('hidden');});
+    window.addEventListener('beforeunload',()=>{if(mediaStream)mediaStream.getTracks().forEach(t=>t.stop());});
+
+    // Initial state
+    renderStations(); updateTopbar(); clearWave(); renderHistory();
+    if(!Recognition) els.fallbackBox.classList.remove('hidden');
+  </script>
+</body>
+</html>
